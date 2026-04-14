@@ -51,6 +51,10 @@ Stack& Stack::operator=(Stack&& moveStack) noexcept {
 	return *this;
 }
 
+Stack::~Stack() {
+	delete _pimpl;
+}
+
 void Stack::push(const ValueType& value) {
 	_pimpl->push(value);
 }
