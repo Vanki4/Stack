@@ -1,4 +1,7 @@
 #pragma once
+#include <cstdlib>
+#include "StackImplementation.h"
+
 // Уровень абстракции
 // клиентский код подключает именно этот хедер
 

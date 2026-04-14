@@ -21,7 +21,7 @@ class DFlist {
 		void push_front(double v);
 		void pop_front();
 		Node& front() const;
-		int size() const;
+		size_t size() const;
 		bool empty() const;
 		void erase(double v);
 		void clear();

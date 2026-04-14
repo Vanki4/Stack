@@ -101,8 +101,8 @@ DFlist::Node& DFlist::front() const {
 	return *head;
 }
 
-int DFlist::size() const {
-	int cnt = 0;
+size_t DFlist::size() const {
+	size_t cnt = 0;
 	Node* tmp = head;
 	while (tmp!=nullptr)
 	{

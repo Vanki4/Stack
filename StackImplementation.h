@@ -1,5 +1,9 @@
 #pragma once
 
+#include <cstdlib>
+#include "Vector.h"
+#include "list.h"
+
 using ValueType = double;
 
 // интерфейс для конкретных реализаций контейнера для стека
@@ -17,4 +21,29 @@ public:
     virtual size_t size() const = 0;
     // виртуальный деструктор
     virtual ~IStackImplementation() = default;
+    virtual IStackImplementation* clone() const = 0;
+};
+
+class VectorStack : public IStackImplementation {
+        private:
+                Vector vec;
+        public:
+                void push(const ValueType& value) override;
+                void pop() override;
+                const ValueType& top() const override;
+                bool isEmpty() const override;
+                size_t size() const override;
+		IStackImplementation* clone() const override;
+};
+
+class ListStack : public IStackImplementation {
+        private:
+                DFlist mass;
+        public:
+                void push(const ValueType& value) override;
+                void pop() override;
+                const ValueType& top() const override;
+                bool isEmpty() const override;
+                size_t size() const override;
+                IStackImplementation* clone() const override;
 };
