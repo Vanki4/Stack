@@ -6,8 +6,10 @@ Stack::Stack(StackContainer container) : _containerType(container) {
 	switch(container) {
 		case StackContainer::Vector:
 			_pimpl = new VectorStack();
+			break;
 		case StackContainer::List:
 			_pimpl = new ListStack();
+			break;
 	}
 }
 
@@ -15,8 +17,10 @@ Stack::Stack(const ValueType* valueArray,const size_t arraySize,const StackConta
 	switch(container) {
                 case StackContainer::Vector:
                         _pimpl = new VectorStack();
+			break;
                 case StackContainer::List:
                         _pimpl = new ListStack();
+			break;
         }
 	for (size_t i = 0;i<arraySize;i++)
 	{
